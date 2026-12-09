@@ -1,0 +1,19 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bounded CSV validation for telecom circuits, sites, links, and measurements.">
+  <title>ECO Telecom Import Validator</title>
+  <style>body{font:16px/1.6 system-ui,sans-serif;max-width:860px;margin:4rem auto;padding:0 1.25rem;color:#203147}h1{color:#315bb5}code,pre{background:#eef2fa;border-radius:.35rem}code{padding:.12rem .3rem}a{color:#315bb5}</style>
+</head>
+<body>
+  <main>
+    <h1>ECO Telecom Import Validator</h1>
+    <p>A stateless TypeScript API for validating operational CSV files before import. Upload circuits, sites, links, and measurement data to receive bounded, row-level diagnostics.</p>
+    <h2>Supported datasets</h2>
+    <ul><li><code>POST /api/imports/circuits</code></li><li><code>POST /api/imports/sites</code></li><li><code>POST /api/imports/links</code></li><li><code>POST /api/imports/measurements</code></li></ul>
+    <p>Uploads are capped by bytes, rows, columns, and cell size. No source data is persisted. See the <a href="../README.md">README</a> and <a href="architecture.md">architecture</a>.</p>
+  </main>
+</body>
+</html>
