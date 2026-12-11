@@ -1,39 +1,57 @@
-﻿# eco-telecom-import-validator
+<div align="center">
 
-A strict TypeScript HTTP service that validates bounded CSV uploads for telecom circuits, sites, links, and measurements. It returns row- and field-specific diagnostics and does not persist or ingest submitted data.
+# eco-telecom-import-validator
 
-## Run and verify
+**ECO-SYS | Telecom Import Validator**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator/blob/main/LICENSE)
+[![Technology: Node.js](https://img.shields.io/badge/Technology-Node.js-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator)
+
+</div>
+
+---
+
+## Overview
+
+**eco-telecom-import-validator** is the ECO-SYS project for data import validation. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE - the license terms applying to this repository.
+
+## Development
+
+The primary implementation technology is **Node.js**.
 
 ```powershell
 npm ci
-npm run lint
-npm run check
-npm test
 npm run build
-npm start
+npm test
 ```
 
-The server listens on `127.0.0.1:4173` by default; set `PORT` to change it. Runtime uses Node.js built-ins only.
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-## CSV validation API
+## ECO-SYS integration
 
-`POST /api/imports/{circuits|sites|links|measurements}` accepts `Content-Type: text/csv; charset=utf-8`. The first line is the header row. Header names are case-insensitive; required columns are:
+This project is maintained as part of the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem).
 
-| Dataset | Required columns |
-| --- | --- |
-| `circuits` | `circuit_id,a_site_id,b_site_id,status,bandwidth_mbps` |
-| `sites` | `site_id,name,latitude,longitude` |
-| `links` | `link_id,from_site_id,to_site_id` |
-| `measurements` | `measurement_id,circuit_id,measured_at,metric,value,unit` |
+## License
 
-Example:
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator/blob/main/LICENSE).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-```powershell
-curl.exe -X POST -H "Content-Type: text/csv" --data-binary "circuit_id,a_site_id,b_site_id,status,bandwidth_mbps`nc1,site-a,site-b,active,1000" http://127.0.0.1:4173/api/imports/circuits
-```
+---
 
-A successful validation returns `totalRows`, `validRows`, `invalidRows`, `totalDiagnostics`, and diagnostics with CSV `row`/`line`, `field`, stable `code`, and message. Invalid data rows produce diagnostics in a `200` response; malformed CSV or headers return a 4xx status. CSV quoting, escaped quotes, and embedded newlines are supported.
+<div align="center">
 
-Input is bounded to 1,000,000 bytes, 5,000 data rows, 32 columns, 4,096 characters per cell, and 1,000 returned diagnostics. Coordinates and numeric values are range-checked, circuit status is enumerated, timestamps are parsed, and IDs must be unique within the uploaded file. Since each file is validated independently, references such as `circuit_id` and `site_id` are checked for presence but not against a live inventory.
+[Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator/blob/main/LICENSE)
 
-See [architecture](docs/architecture.md) and the [project page](docs/index.html). `.github/workflows/pages.yml` publishes `docs/` to GitHub Pages when Actions is enabled; the configured Pages source is `main`/`docs`.
+</div>
