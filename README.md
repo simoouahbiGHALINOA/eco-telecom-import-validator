@@ -55,3 +55,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator) | [README](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-telecom-import-validator/blob/main/LICENSE)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🌿 Project and live website
+
+**Telecom Import Validator** - Validates telecom circuit, site, link, and measurement CSV files with bounded uploads and row diagnostics.
+
+🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-telecom-import-validator/](https://simoouahbighalinoa.github.io/eco-telecom-import-validator/)
+
+🌍 This repository is part of ECO-SYS. Developers, researchers, educators, and community members are invited to explore the project, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+
+✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
